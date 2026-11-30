@@ -1,0 +1,6 @@
+test,change_pp,ci95_lo,ci95_hi,hours_post
+Moray East: Moray West upwind 210-270 vs other,-19.5,-27.5,-11.4,3971.0
+"Placebo sector: Moray East, 30-90 vs other",4.5,-3.9,14.3,3971.0
+"Placebo farm: Walney 1+2, 210-270 vs other",-0.1,-6.4,6.2,6202.0
+"Placebo farm: Hornsea 1, 210-270 vs other (Hornsea 2 already there)",4.0,-2.4,9.9,6833.0
+Placebo date: 2023-24 vs 2021-22 (both pre),-6.9,-17.2,2.6,
