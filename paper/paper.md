@@ -44,12 +44,14 @@ companies estimated that Hornsea 2 might raise Hornsea 1's wake losses by about 
 zone. They later withdrew the representation as a commercial matter. The as-built turbines of the two farms
 are 1.16–1.28 km apart at the boundary (Morgan Generation Assets, Annex 4.1, 2025).
 
-Recent studies model these losses for the whole British fleet. Warder & Piggott (2026) use PyWake with ERA5
-and project the losses of existing farms to rise by about 6 % by 2050. Warder et al. (2026) build a
-machine-learning surrogate of WRF and put inter-farm losses at 0.98 % of output today, rising to 2.4 %. On the
-measurement side, Nøst (2025) analyses the same Elexon output data for 31 farms but not their neighbours.
-Van Steenberghe & Ovaere (2025) apply difference-in-differences to BM-unit data to study curtailment at
-negative prices, the main confounder to rule out here. Housley (2026) infers availability and grid curtailment
+Modelling studies map wake losses from reanalysis winds and engineering wake models, globally for a
+standard farm (Warder & Piggott 2025) and for the British fleet including losses between farms: Warder et al.
+(2026) build a machine-learning surrogate of WRF and put inter-farm losses at 0.98 % of output today, rising
+to 2.4 %. On the measurement side, Nøst (2025) analyses half-hourly output of 31 North Sea farms, largely the
+same Elexon data, to relate power density to farm area, but not the effect of neighbours. Van Steenberghe &
+Ovaere (2026) use BM-unit data to show that GB offshore wind units cut output by 70–83 % in negative-price
+hours, and by 79–93 % under CfDs when the six-hour rule suspends payment: market self-curtailment, the main
+confounder to rule out here. Housley (2026) infers availability and grid curtailment
 from the same Elexon datasets used here.
 
 This paper contributes an observational, ex-post estimate for two farm pairs from multi-year metered output.
@@ -671,7 +673,7 @@ Data licences and attribution:
 - Elexon BMRS data: BMRS open data licence.
 - ERA5 and CERRA: generated using Copernicus Climate Change Service information.
 - LCCC data: Open Government Licence v3.0.
-- Validation copy of B1610: Nøst (2025), Dryad, doi:10.5061/dryad.w6m905qzk.
+- Validation copy of B1610: Nøst (2025), Dryad, doi:10.5061/dryad.w6m905qzk (31 North Sea farms, 2020–2024).
 
 ## References
 
@@ -698,8 +700,11 @@ Morgan Offshore Wind Limited (2025). Morgan Generation Assets, Annex 4.1 (S_D5_4
 Niayifar, A. & Porté-Agel, F. (2016). Analytical modeling of wind farms: a new approach for power prediction.
 *Energies* 9, 741.
 
-Nøst (2025). *PLOS ONE*. [Power and capacity density of 31 GB offshore wind farms from Elexon B1610;
-full reference to be completed.] Data: Dryad, doi:10.5061/dryad.w6m905qzk.
+Nøst, O. A. (2025). Power production and area usage of offshore wind and the relationship with available
+energy in the atmosphere. *PLOS ONE* 20(5), e0321528. doi:10.1371/journal.pone.0321528.
+
+Nøst, O. A. (2025). Offshore wind power production in the North Sea [dataset]. Dryad.
+doi:10.5061/dryad.w6m905qzk.
 
 Nygaard, N. G. et al. (2020). Modelling cluster wakes and wind farm blockage. *Journal of Physics: Conference
 Series* 1618, 062072.
@@ -713,11 +718,12 @@ University of Denmark.
 Ridal, M. et al. (2024). CERRA, the Copernicus European Regional Reanalysis system. *Quarterly Journal of the
 Royal Meteorological Society*.
 
-Van Steenberghe & Ovaere (2025). Working paper, Ghent University. [Difference-in-differences on GB BM-unit
-data; wind farms cut output 69–83 % at negative prices; full reference to be completed.]
+Van Steenberghe & Ovaere (2026). Market inefficiencies in renewable support policies: evidence from offshore
+wind Contracts for Difference in Great Britain. Working Paper 2025/1124 (revised), Faculty of Economics and
+Business Administration, Ghent University.
 
-Warder & Piggott (2026). *Wind Energy and Engineering Research*. [Inter-farm wake losses in GB modelled with
-PyWake and ERA5; full reference to be completed.]
+Warder, S. C. & Piggott, M. D. (2025). Mapping global offshore wind wake losses, layout optimisation
+potential, and climate change effects. *Energy* 331, 136573. doi:10.1016/j.energy.2025.136573.
 
 Warder et al. (2026). *Communications Engineering*. [Machine-learning surrogate of WRF; GB inter-farm losses
 0.98 % rising to 2.4 %; full reference to be completed.]
