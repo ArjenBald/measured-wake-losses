@@ -1,0 +1,9 @@
+model,part,gross_GWh,with_internal_wakes_GWh,with_H2_GWh,internal_wake_loss_pct,loss_from_H2_GWh,loss_from_H2_pct,increase_of_wake_loss_pct
+turbopark,farm,5985.8,5370.7,5186.6,10.28,184.0,3.43,29.9
+turbopark,west,1960.3,1770.7,1668.6,9.67,102.1,5.77,53.9
+turbopark,centre,1995.3,1778.6,1726.0,10.86,52.5,2.95,24.2
+turbopark,east,2030.3,1821.4,1792.0,10.29,29.4,1.61,14.1
+bastankhah,farm,5985.8,5658.6,5575.5,5.47,83.1,1.47,25.4
+bastankhah,west,1960.3,1850.9,1806.7,5.58,44.3,2.39,40.5
+bastankhah,centre,1995.3,1887.4,1863.5,5.41,23.9,1.26,22.1
+bastankhah,east,2030.3,1920.3,1905.3,5.42,15.0,0.78,13.6

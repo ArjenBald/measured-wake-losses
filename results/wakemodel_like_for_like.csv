@@ -1,0 +1,5 @@
+model,speeds,model_AEP_alone_GWh,model_loss_GWh,loss_pct_of_model_AEP,on_empirical_baseline_GWh,empirical_expected_GWh,baseline_ratio_empirical_to_model
+bastankhah,all speeds,5659.0,83.1,1.47,71.2,4847.0,0.857
+bastankhah,5-11 m/s,5659.0,74.4,1.32,63.8,4847.0,0.857
+turbopark,all speeds,5371.0,184.0,3.43,166.1,4847.0,0.902
+turbopark,5-11 m/s,5371.0,151.7,2.82,136.9,4847.0,0.902
