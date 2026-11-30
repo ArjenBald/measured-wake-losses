@@ -1,0 +1,9 @@
+series,controls,change_pp,ci95_lo,ci95_hi,upwind_expected_GWh,loss_GWh,loss_GWh_lo,loss_GWh_hi
+T_HOWAO-1,five controls,-17.0,-23.2,-11.3,210.0,35.6,23.7,48.6
+T_HOWAO-1,none,-16.4,-20.5,-11.7,210.0,34.3,24.5,43.0
+T_HOWAO-2,five controls,-5.9,-12.9,0.6,186.0,11.1,-1.2,24.0
+T_HOWAO-2,none,-5.3,-10.1,-0.3,186.0,9.9,0.5,18.8
+T_HOWAO-3,five controls,-4.1,-12.1,4.7,172.0,7.0,-8.0,20.8
+T_HOWAO-3,none,-3.4,-10.6,3.5,172.0,5.9,-5.9,18.2
+farm (sum of units),five controls,-9.7,-15.4,-3.5,568.0,54.9,19.9,87.7
+farm (sum of units),none,-9.1,-13.7,-4.3,568.0,51.4,24.5,77.7
