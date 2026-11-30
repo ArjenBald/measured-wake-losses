@@ -24,46 +24,25 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from wakeloss import config as C, panel, valuation as V  # noqa: E402
+from wakeloss import config as C, valuation as V  # noqa: E402
+from wakeloss.units import UNITS, unit_expected, unit_panel  # noqa: E402
 from wakeloss.estimators import boot, pool, weekly_tables, windows  # noqa: E402
 from wakeloss.expected import prepare  # noqa: E402
 
 H = C.HORNSEA
-UNITS = ["T_HOWAO-1", "T_HOWAO-2", "T_HOWAO-3"]
-UNIT_CAP = 400.0
 H2_CAP = 1320.0
 EV_START, EV_END = H["post"][0], "2026-11-01"
 rng = np.random.default_rng(2026)
 
 
-def unit_panel(p: pd.DataFrame) -> pd.DataFrame:
-    """Hourly capacity factor of each Hornsea 1 unit with the farm's weather and flags."""
-    m = panel.metered()
-    m = m[m.bmUnit.isin(UNITS)].merge(panel.instructed(), on=["bmUnit", "t_end"], how="left")
-    m["time"] = (m.t_end - pd.Timedelta("15min")).dt.round("h")
-    w = m.pivot_table(index="time", columns="bmUnit", values="quantity", aggfunc="sum") / UNIT_CAP
-    n = m.pivot_table(index="time", columns="bmUnit", values="quantity", aggfunc="size")
-    ins = m.groupby("time").instr.max().fillna(0)
-    f = p[p.farm == H["farm"]].set_index("time")[["ws100", "wd100", "neg_hh", "mel_ratio", "unit_out_hh"]]
-    d = w[(n == 2).all(axis=1)].join(f, how="inner")
-    d = d[(ins.reindex(d.index) == 0) & (d.neg_hh == 0)].dropna(subset=["ws100"])
-    d["sec"] = ((d.wd100 + 15) // 30 % 12 * 30).astype(int)
-    d["wsb"] = (d.ws100 * 2).round() / 2
-    d["grp"] = np.where(d.sec.isin(H["upwind"]), "up", "other")
-    return d
-
-
 def units(p: pd.DataFrame) -> pd.DataFrame:
     d = unit_panel(p)
-    pre = (d.index >= H["pre"][0]) & (d.index < H["pre"][1])
     ok_all = np.ones(len(d), bool)
     x = d.copy()
     for u in UNITS:
-        ok = ~((d[u] < 0.02) & (d.ws100 >= 6))
-        ok_all &= ok.values
-        c = d[pre & ok].groupby(["sec", "wsb"])[u].agg(["mean", "size"])
-        mm = c.reindex(pd.MultiIndex.from_frame(d[["sec", "wsb"]]))
-        x[f"exp_{u}"] = np.where(mm["size"].values >= 5, mm["mean"].values, np.nan)
+        e = unit_expected(d, u)
+        ok_all &= e.ok.values
+        x[f"exp_{u}"] = e.exp.values
     x = x[ok_all & (x.ws100 >= C.WS[0]) & (x.ws100 <= C.WS[1])].dropna(subset=[f"exp_{u}" for u in UNITS])
     x["act_farm"] = x[UNITS].sum(axis=1)
     x["exp_farm"] = x[[f"exp_{u}" for u in UNITS]].sum(axis=1)

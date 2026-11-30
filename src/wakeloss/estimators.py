@@ -44,12 +44,9 @@ def _blocks(index: pd.DatetimeIndex, weeks: int) -> np.ndarray:
     return ((index - index.min()).days // (7 * weeks)).values
 
 
-def boot(h1: pd.DataFrame, ct: pd.DataFrame | None, A, B, weeks: int = 2, n: int = C.N_BOOT, rng=RNG):
-    """Change B vs A of the gap at h1 (DiD), net of the same at ct if given (triple difference).
+def block_boot(stat, A, B, weeks: int = 2, n: int = C.N_BOOT, rng=RNG):
+    """Moving-block bootstrap of stat(weeks_a, weeks_b) over the week-start indexes A and B.
     Returns (point, ci95_lo, ci95_hi)."""
-    def stat(ia, ib):
-        d1 = gap(h1.loc[ib]) - gap(h1.loc[ia])
-        return d1 if ct is None else d1 - (gap(ct.loc[ib]) - gap(ct.loc[ia]))
     pt = stat(A, B)
     ba, bb = _blocks(A, weeks), _blocks(B, weeks)
     ua, ub = np.unique(ba), np.unique(bb)
@@ -62,6 +59,15 @@ def boot(h1: pd.DataFrame, ct: pd.DataFrame | None, A, B, weeks: int = 2, n: int
         draws.append(stat(ia, ib))
     lo, hi = np.percentile(draws, [2.5, 97.5])
     return pt, lo, hi
+
+
+def boot(h1: pd.DataFrame, ct: pd.DataFrame | None, A, B, weeks: int = 2, n: int = C.N_BOOT, rng=RNG):
+    """Change B vs A of the gap at h1 (DiD), net of the same at ct if given (triple difference).
+    Returns (point, ci95_lo, ci95_hi)."""
+    def stat(ia, ib):
+        d1 = gap(h1.loc[ib]) - gap(h1.loc[ia])
+        return d1 if ct is None else d1 - (gap(ct.loc[ib]) - gap(ct.loc[ia]))
+    return block_boot(stat, A, B, weeks, n, rng)
 
 
 def row(label: str, est: tuple, **extra) -> dict:

@@ -1,0 +1,4 @@
+sub_array,unit,corr_exposure_loss,peak_exposure_dir,deepest_loss_dir
+west,T_HOWAO-1,-0.45,290,230
+centre,T_HOWAO-2,0.08,290,290
+east,T_HOWAO-3,-0.04,300,170
