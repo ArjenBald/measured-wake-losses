@@ -86,7 +86,7 @@ def directional(p: pd.DataFrame) -> pd.DataFrame:
 
 def exposure(p: pd.DataFrame) -> pd.DataFrame:
     ex = G.exposure()
-    ex.to_csv(C.RESULTS / "exposure_by_direction.csv", index=False)
+    ex.round(8).to_csv(C.RESULTS / "exposure_by_direction.csv", index=False)
     w = ex.pivot(index="dir_from", columns="sub_array", values="exposure")
     print("Exposure index (farm maximum = 1), every 30 degrees:\n", (w / w.farm.max()).loc[::6].round(2).to_string())
     d = unit_panel(p)
