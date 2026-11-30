@@ -131,7 +131,7 @@ def synthetic_control(T: dict) -> pd.DataFrame:
                        bounds=[(0, 1)] * k, constraints=[{"type": "eq", "fun": lambda w: w.sum() - 1}], method="SLSQP")
         d = pd.Series(g[treated].values - g[donors].values @ res.x, index=g.index)
         dpre, dpost = d[gp.index], d[(d.index >= post[0]) & (d.index <= post[1])]
-        rows.append({"treated": treated, "weights": dict(zip(donors, np.round(res.x, 3))),
+        rows.append({"treated": treated, "weights": "; ".join(f"{d} {w:.3f}" for d, w in zip(donors, res.x) if w >= 0.0005),
                      "effect_pp": round(dpost.mean(), 1), "pre_rmspe": round(np.sqrt((dpre ** 2).mean()), 1),
                      "post_rmspe": round(np.sqrt((dpost ** 2).mean()), 1)})
     t = pd.DataFrame(rows)

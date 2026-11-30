@@ -77,6 +77,7 @@ def main() -> None:
         m = w.groupby(w.index.to_period("M")).sum()
         return 100 * (m[("cfw", "up")] / m[("expw", "up")] - m[("cfw", "other")] / m[("expw", "other")])
     mg = pd.DataFrame({"hornsea1_gap_pp": monthly(h1), "controls_gap_pp": monthly(ct)}).round(2)
+    mg.index.name = "month"
     mg.to_csv(C.RESULTS / "monthly_gap.csv")
 
 
