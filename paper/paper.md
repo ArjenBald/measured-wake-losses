@@ -30,8 +30,8 @@ already falling before Moray West was built.
 
 ## 1. Introduction
 
-Wakes between neighbouring wind farms are well established. Satellite radar shows wakes from large offshore
-farms stretching beyond 100 km (Li et al. 2026), and wake models built for clusters of farms predict losses of
+Wakes between neighbouring wind farms are well established. In 7 122 satellite radar images of more than
+60 offshore farms, near-surface wakes persist beyond 100 km under very stable conditions (Li et al. 2026), and wake models built for clusters of farms predict losses of
 several per cent for farms a few kilometres apart (Nygaard et al. 2020, 2022). What is less established is
 how much energy a specific operating farm actually loses to a specific new neighbour, measured from its
 output and separated from weather, grid curtailment and market behaviour.
@@ -44,10 +44,12 @@ companies estimated that Hornsea 2 might raise Hornsea 1's wake losses by about 
 zone. They later withdrew the representation as a commercial matter. The as-built turbines of the two farms
 are 1.16–1.28 km apart at the boundary (Morgan Generation Assets, Annex 4.1, 2025).
 
-Modelling studies map wake losses from reanalysis winds and engineering wake models, globally for a
-standard farm (Warder & Piggott 2025) and for the British fleet including losses between farms: Warder et al.
-(2026) build a machine-learning surrogate of WRF and put inter-farm losses at 0.98 % of output today, rising
-to 2.4 %. On the measurement side, Nøst (2025) analyses half-hourly output of 31 North Sea farms, largely the
+Modelling studies map wake losses from reanalysis winds and wake models: globally for a standard farm
+(Warder & Piggott 2025), and in the North Sea including losses between farms. There, a machine-learning
+surrogate of WRF puts the mean inter-farm loss of the current fleet at 0.98 %, rising to 2.44 % with the
+build-out planned over the next decade (Warder et al. 2026). Under a build-out scenario to 2050, already
+installed turbines produce about 6 % less power because of new neighbours (Warder & Piggott 2026). These are
+model-based projections. On the measurement side, Nøst (2025) analyses half-hourly output of 31 North Sea farms, largely the
 same Elexon data, to relate power density to farm area, but not the effect of neighbours. Van Steenberghe &
 Ovaere (2026) use BM-unit data to show that GB offshore wind units cut output by 70–83 % in negative-price
 hours, and by 79–93 % under CfDs when the six-hour rule suspends payment: market self-curtailment, the main
@@ -621,8 +623,8 @@ simple direction bias.
 
 Both models put the increase of Hornsea 1's total wake loss due to Hornsea 2 at 25–30 %. That is the same
 order as the "about 40 %" the Hornsea 1 companies estimated in 2015, which was a relative increase of wake
-losses, not a share of output. The measured 1.3 % of output lies in the range that fleet-wide modelling
-gives for GB inter-farm losses today (Warder et al. 2026).
+losses, not a share of output. The measured 1.3 % of output, a model-free estimate for one farm pair, is of the same order as the mean
+inter-farm loss modelled for the current North Sea fleet (0.98 %; Warder et al. 2026).
 
 ### 7.3 What the estimate means
 
@@ -689,11 +691,11 @@ Infrastructure (EN-3), January 2026.
 Hersbach, H. et al. (2020). The ERA5 global reanalysis. *Quarterly Journal of the Royal Meteorological
 Society* 146, 1999–2049.
 
-Housley (2026). Poster PO10, WindEurope Technology Workshop 2026. [Production, availability and grid
-curtailment inferred from Elexon B1610, BOAL, FPN and MEL; full reference to be completed.]
+Housley, P. (2026). Informing wind farm availability and grid curtailment from publicly available energy
+trading data. Poster PO10, WindEurope Technology Workshop 2026.
 
-Li et al. (2026). *Communications Engineering*. [Wakes longer than 100 km in 7 122 SAR images, including
-Hornsea; full reference to be completed.]
+Li, R., Zhang, J. & Zhao, X. (2026). Long-range near-surface wake signatures of offshore wind farm clusters
+revealed by satellite observations. *Communications Engineering* 5, 144. doi:10.1038/s44172-026-00684-7.
 
 Morgan Offshore Wind Limited (2025). Morgan Generation Assets, Annex 4.1 (S_D5_4.1), 16 January 2025.
 
@@ -725,5 +727,9 @@ Business Administration, Ghent University.
 Warder, S. C. & Piggott, M. D. (2025). Mapping global offshore wind wake losses, layout optimisation
 potential, and climate change effects. *Energy* 331, 136573. doi:10.1016/j.energy.2025.136573.
 
-Warder et al. (2026). *Communications Engineering*. [Machine-learning surrogate of WRF; GB inter-farm losses
-0.98 % rising to 2.4 %; full reference to be completed.]
+Warder, S. C. & Piggott, M. D. (2026). Wind farm wake losses under future build-out scenarios. *Wind Energy
+and Engineering Research* 5, 100025. doi:10.1016/j.weer.2026.100025.
+
+Warder, S. C., Clare, M. C. A., Bhaskaran, B. & Piggott, M. D. (2026). Assessment and optimisation of regional
+scale wind farm deployment using machine learning. *Communications Engineering* 5, 121.
+doi:10.1038/s44172-026-00673-w.
