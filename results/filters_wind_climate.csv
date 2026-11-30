@@ -1,0 +1,37 @@
+farm,bin,share_all,share_clean
+hornsea1,dir 0,0.061,0.063
+hornsea1,dir 30,0.055,0.056
+hornsea1,dir 60,0.053,0.055
+hornsea1,dir 90,0.048,0.049
+hornsea1,dir 120,0.054,0.055
+hornsea1,dir 150,0.065,0.066
+hornsea1,dir 180,0.106,0.106
+hornsea1,dir 210,0.144,0.14
+hornsea1,dir 240,0.143,0.137
+hornsea1,dir 270,0.112,0.109
+hornsea1,dir 300,0.078,0.079
+hornsea1,dir 330,0.081,0.084
+hornsea1,"ws (0, 5]",0.158,0.165
+hornsea1,"ws (5, 7]",0.15,0.155
+hornsea1,"ws (7, 9]",0.174,0.179
+hornsea1,"ws (9, 11]",0.165,0.167
+hornsea1,"ws (11, 13]",0.132,0.128
+hornsea1,"ws (13, 40]",0.221,0.206
+moray_east,dir 0,0.066,0.076
+moray_east,dir 30,0.038,0.052
+moray_east,dir 60,0.032,0.048
+moray_east,dir 90,0.042,0.052
+moray_east,dir 120,0.084,0.086
+moray_east,dir 150,0.125,0.112
+moray_east,dir 180,0.116,0.114
+moray_east,dir 210,0.117,0.102
+moray_east,dir 240,0.131,0.107
+moray_east,dir 270,0.088,0.078
+moray_east,dir 300,0.079,0.085
+moray_east,dir 330,0.082,0.089
+moray_east,"ws (0, 5]",0.188,0.31
+moray_east,"ws (5, 7]",0.141,0.218
+moray_east,"ws (7, 9]",0.161,0.197
+moray_east,"ws (9, 11]",0.163,0.146
+moray_east,"ws (11, 13]",0.142,0.077
+moray_east,"ws (13, 40]",0.205,0.053
