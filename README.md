@@ -55,8 +55,10 @@ All inputs are public. The scripts download them; nothing is redistributed here.
 | Morgan Generation Assets, Annex 4.1, Fig. 1.1 | as-built turbine positions, digitised into `config/hornsea_layout_digitised.csv` | public planning document |
 | Nøst (2025), Dryad, doi:10.5061/dryad.w6m905qzk | copy of B1610 used to validate the download | open |
 
-The full download is about 10 GB and takes a day or more. Most of that time is the Copernicus queue for
-CERRA: requests waited 2–30 hours in late 2026.
+The raw data take about 4.5 GB, almost all of it Elexon data for every GB wind unit. The download takes a
+day or more, mostly because of the Copernicus queue for CERRA: requests waited 2–30 hours in late 2026. The
+Dryad check is optional. Put the Dryad CSV files in `<data_dir>/raw/dryad/`, or run step 06 with
+`--skip-dryad`.
 
 ## Reproducing
 
