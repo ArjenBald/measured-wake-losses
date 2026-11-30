@@ -203,5 +203,6 @@ if __name__ == "__main__":
     panel_ = pd.read_parquet(C.PANEL)
     steps = {"compare": compare, "main": main_estimate, "units": units, "moray": moray_check, "events": events, "exposure": exposure}
     for s in sys.argv[1:] or list(steps):
+        rng.bit_generator.state = np.random.default_rng(2026).bit_generator.state  # each step: same seed
         print(f"\n== {s}")
         steps[s](panel_)

@@ -117,5 +117,6 @@ STEPS = {"tests": tests, "dose": dose, "placebo": placebo}
 if __name__ == "__main__":
     panel_ = pd.read_parquet(C.PANEL)
     for s in sys.argv[1:] or list(STEPS):
+        rng.bit_generator.state = np.random.default_rng(2026).bit_generator.state  # each step: same seed
         print(f"\n== {s}")
         STEPS[s](panel_)

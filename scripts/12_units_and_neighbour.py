@@ -236,6 +236,7 @@ def main() -> None:
     p = pd.read_parquet(C.PANEL)
     steps = sys.argv[1:] or ["units", "matched", "events", "deficit"]
     for s in steps:
+        rng.bit_generator.state = np.random.default_rng(2026).bit_generator.state  # each step: same seed
         print(f"\n== {s}")
         {"units": units, "matched": matched, "events": flag_events, "deficit": deficit_events}[s](p)
 
