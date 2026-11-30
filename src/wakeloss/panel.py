@@ -196,5 +196,7 @@ def build() -> pd.DataFrame:
                                   cf=("mwh", "sum"), curt_GWh=("curt_mwh", "sum"), era5_nan=("ws100", lambda v: v.isna().mean()))
     s["cf"] = s.cf / (s.hours * cap.capacity_mw.reindex(s.index))
     s["curt_GWh"] /= 1e3
-    print(s.round(3).to_string())
+    num = s.select_dtypes("number").columns
+    s[num] = s[num].round(3)
+    print(s.to_string())
     return panel

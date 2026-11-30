@@ -7,6 +7,7 @@ dependencies:
   - pyarrow
   - numpy
   - scipy
+  - h5py                     # read by PyWake (rotor-averaging tables)
   - matplotlib
   - requests
   - pip
