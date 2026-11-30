@@ -1,0 +1,89 @@
+half_year,pre_event,coef_pp,ci95_lo,ci95_hi,weeks,wind,controls
+2020-H1,True,1.9,-10.5,17.2,26,ERA5,all five
+2020-H2,True,-4.4,-10.8,1.9,26,ERA5,all five
+2021-H1,True,8.2,-0.9,17.3,26,ERA5,all five
+2021-H2,True,-2.2,-10.4,5.8,22,ERA5,all five
+2022-H2,False,-10.4,-19.3,0.3,22,ERA5,all five
+2023-H1,False,-8.6,-21.5,4.2,26,ERA5,all five
+2023-H2,False,-17.2,-28.4,-6.9,26,ERA5,all five
+2024-H1,False,-23.8,-39.7,6.2,16,ERA5,all five
+2024-H2,False,-10.6,-21.8,-0.8,27,ERA5,all five
+2025-H1,False,-15.8,-25.8,-5.5,26,ERA5,all five
+2025-H2,False,-9.3,-23.0,5.6,26,ERA5,all five
+2020-H1,True,4.0,-8.5,20.1,26,ERA5,Irish Sea
+2020-H2,True,-4.8,-12.5,2.1,26,ERA5,Irish Sea
+2021-H1,True,6.3,-3.7,15.1,26,ERA5,Irish Sea
+2021-H2,True,-2.2,-11.0,7.0,22,ERA5,Irish Sea
+2022-H2,False,-15.8,-24.1,-9.1,22,ERA5,Irish Sea
+2023-H1,False,-8.5,-22.6,5.4,26,ERA5,Irish Sea
+2023-H2,False,-21.2,-31.5,-9.1,26,ERA5,Irish Sea
+2024-H1,False,-23.5,-42.5,8.6,16,ERA5,Irish Sea
+2024-H2,False,-16.3,-27.3,-6.2,27,ERA5,Irish Sea
+2025-H1,False,-21.0,-30.9,-10.8,26,ERA5,Irish Sea
+2025-H2,False,-10.4,-22.1,3.8,26,ERA5,Irish Sea
+2020-H1,True,-5.6,-16.9,7.3,26,ERA5,North Sea
+2020-H2,True,-3.3,-13.4,7.3,26,ERA5,North Sea
+2021-H1,True,14.2,3.1,26.0,26,ERA5,North Sea
+2021-H2,True,-1.6,-8.2,4.8,22,ERA5,North Sea
+2022-H2,False,-8.1,-17.2,1.2,22,ERA5,North Sea
+2023-H1,False,-9.2,-18.0,2.6,26,ERA5,North Sea
+2023-H2,False,-16.3,-26.6,-6.5,26,ERA5,North Sea
+2024-H1,False,-23.3,-36.2,-1.9,16,ERA5,North Sea
+2024-H2,False,-9.8,-18.5,-0.7,27,ERA5,North Sea
+2025-H1,False,-14.3,-22.8,-5.3,26,ERA5,North Sea
+2025-H2,False,-6.7,-17.4,6.2,26,ERA5,North Sea
+2020-H1,True,-3.7,-10.0,4.8,26,ERA5,none (Hornsea 1 alone)
+2020-H2,True,-3.7,-10.4,3.2,26,ERA5,none (Hornsea 1 alone)
+2021-H1,True,8.7,2.1,15.2,26,ERA5,none (Hornsea 1 alone)
+2021-H2,True,2.2,-4.1,7.7,22,ERA5,none (Hornsea 1 alone)
+2022-H2,False,-9.6,-17.8,-2.0,22,ERA5,none (Hornsea 1 alone)
+2023-H1,False,-5.9,-17.3,5.3,26,ERA5,none (Hornsea 1 alone)
+2023-H2,False,-12.0,-21.0,-2.8,26,ERA5,none (Hornsea 1 alone)
+2024-H1,False,-19.7,-29.1,6.0,16,ERA5,none (Hornsea 1 alone)
+2024-H2,False,-9.7,-16.0,-3.0,27,ERA5,none (Hornsea 1 alone)
+2025-H1,False,-17.4,-25.2,-10.2,26,ERA5,none (Hornsea 1 alone)
+2025-H2,False,-8.7,-15.7,2.1,26,ERA5,none (Hornsea 1 alone)
+2020-H1,True,8.7,0.1,18.0,26,CERRA,all five
+2020-H2,True,-2.5,-11.0,6.7,26,CERRA,all five
+2021-H1,True,4.2,-8.1,14.8,26,CERRA,all five
+2021-H2,True,-6.0,-16.5,5.6,22,CERRA,all five
+2022-H2,False,-12.4,-27.4,4.6,22,CERRA,all five
+2023-H1,False,-7.5,-20.5,5.8,26,CERRA,all five
+2023-H2,False,-21.0,-31.3,-9.6,26,CERRA,all five
+2024-H1,False,-34.0,-43.9,-4.2,16,CERRA,all five
+2024-H2,False,-7.6,-19.7,4.2,27,CERRA,all five
+2025-H1,False,-13.1,-22.7,-4.4,26,CERRA,all five
+2025-H2,False,-13.5,-21.9,-4.2,26,CERRA,all five
+2020-H1,True,12.5,1.8,22.6,26,CERRA,Irish Sea
+2020-H2,True,-3.1,-16.1,8.7,26,CERRA,Irish Sea
+2021-H1,True,5.0,-8.1,17.1,26,CERRA,Irish Sea
+2021-H2,True,-8.4,-22.0,4.1,22,CERRA,Irish Sea
+2022-H2,False,-14.9,-26.0,-0.7,22,CERRA,Irish Sea
+2023-H1,False,-3.1,-14.8,10.3,26,CERRA,Irish Sea
+2023-H2,False,-23.9,-34.2,-13.0,26,CERRA,Irish Sea
+2024-H1,False,-33.8,-46.5,-1.3,16,CERRA,Irish Sea
+2024-H2,False,-13.4,-25.3,-2.8,27,CERRA,Irish Sea
+2025-H1,False,-13.5,-26.5,-3.1,26,CERRA,Irish Sea
+2025-H2,False,-15.4,-28.5,-1.5,26,CERRA,Irish Sea
+2020-H1,True,-1.2,-11.7,9.5,26,CERRA,North Sea
+2020-H2,True,-1.5,-11.4,8.1,26,CERRA,North Sea
+2021-H1,True,4.4,-11.4,18.8,26,CERRA,North Sea
+2021-H2,True,0.3,-9.1,9.0,22,CERRA,North Sea
+2022-H2,False,-14.2,-26.4,-2.1,22,CERRA,North Sea
+2023-H1,False,-15.5,-28.4,-2.8,26,CERRA,North Sea
+2023-H2,False,-22.1,-31.1,-11.6,26,CERRA,North Sea
+2024-H1,False,-30.0,-37.5,-4.0,16,CERRA,North Sea
+2024-H2,False,-7.4,-16.0,0.7,27,CERRA,North Sea
+2025-H1,False,-21.4,-31.9,-12.1,26,CERRA,North Sea
+2025-H2,False,-5.4,-14.3,4.1,26,CERRA,North Sea
+2020-H1,True,1.1,-4.0,7.8,26,CERRA,none (Hornsea 1 alone)
+2020-H2,True,2.0,-5.3,9.1,26,CERRA,none (Hornsea 1 alone)
+2021-H1,True,-2.5,-13.2,7.1,26,CERRA,none (Hornsea 1 alone)
+2021-H2,True,0.7,-7.6,9.3,22,CERRA,none (Hornsea 1 alone)
+2022-H2,False,-9.8,-18.0,-0.8,22,CERRA,none (Hornsea 1 alone)
+2023-H1,False,-7.8,-19.9,3.0,26,CERRA,none (Hornsea 1 alone)
+2023-H2,False,-16.3,-25.4,-4.5,26,CERRA,none (Hornsea 1 alone)
+2024-H1,False,-27.3,-35.9,-2.6,16,CERRA,none (Hornsea 1 alone)
+2024-H2,False,-5.2,-12.6,3.1,27,CERRA,none (Hornsea 1 alone)
+2025-H1,False,-20.1,-29.8,-11.4,26,CERRA,none (Hornsea 1 alone)
+2025-H2,False,-12.8,-22.0,-1.5,26,CERRA,none (Hornsea 1 alone)

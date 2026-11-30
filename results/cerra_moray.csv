@@ -1,0 +1,9 @@
+specification,estimate_pp,ci95_lo,ci95_hi,wind,farm,hours
+"pre/post, post 2025-04 to 2026-08",-18.2,-26.9,-10.4,ERA5,moray_east,4271
+"MEL-dose slope, pp per full Moray West",-13.2,-26.2,1.0,ERA5,moray_east,2104
+"pre/post, post 2025-04 to 2026-08",3.2,-4.2,10.6,ERA5,walney12,8477
+"MEL-dose slope, pp per full Moray West",3.0,-12.9,24.5,ERA5,walney12,1980
+"pre/post, post 2025-04 to 2026-08",-24.2,-33.3,-14.8,CERRA,moray_east,4162
+"MEL-dose slope, pp per full Moray West",-19.7,-37.0,-0.3,CERRA,moray_east,1942
+"pre/post, post 2025-04 to 2026-08",-2.4,-11.4,7.1,CERRA,walney12,8230
+"MEL-dose slope, pp per full Moray West",0.5,-18.9,25.4,CERRA,walney12,1877

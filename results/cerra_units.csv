@@ -1,0 +1,9 @@
+unit,change_pp,ci95_lo,ci95_hi,wind,hours
+west (T_HOWAO-1),-17.0,-22.2,-12.3,ERA5,18810
+centre (T_HOWAO-2),-6.4,-11.7,-1.1,ERA5,18810
+east (T_HOWAO-3),-5.2,-11.9,1.9,ERA5,18810
+west minus east,-11.9,-19.0,-4.3,ERA5,18810
+west (T_HOWAO-1),-17.8,-22.7,-12.4,CERRA,18810
+centre (T_HOWAO-2),-8.5,-14.1,-2.9,CERRA,18810
+east (T_HOWAO-3),-6.0,-13.7,1.7,CERRA,18810
+west minus east,-11.9,-18.9,-5.4,CERRA,18810

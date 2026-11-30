@@ -1,0 +1,17 @@
+wind,controls,estimate_pp,ci95_lo,ci95_hi,weeks_pre,weeks_post
+ERA5,none (DiD),-11.5,-16.3,-6.8,100,169
+ERA5,all five,-13.4,-19.6,-7.4,100,169
+ERA5,Irish Sea,-16.4,-23.4,-9.6,100,169
+ERA5,North Sea,-12.1,-18.4,-5.9,100,169
+CERRA,none (DiD),-13.3,-18.8,-7.6,100,169
+CERRA,all five,-14.8,-21.3,-8.1,100,169
+CERRA,Irish Sea,-16.5,-23.5,-8.5,100,169
+CERRA,North Sea,-15.8,-21.8,-9.5,100,169
+"ERA5 speed, CERRA dir",none (DiD),-12.2,-16.9,-7.2,100,169
+"ERA5 speed, CERRA dir",all five,-13.9,-20.4,-8.5,100,169
+"ERA5 speed, CERRA dir",Irish Sea,-15.9,-22.4,-9.4,100,169
+"ERA5 speed, CERRA dir",North Sea,-13.4,-19.4,-7.6,100,169
+"CERRA speed, ERA5 dir",none (DiD),-12.4,-17.4,-7.2,100,169
+"CERRA speed, ERA5 dir",all five,-13.2,-20.2,-7.1,100,169
+"CERRA speed, ERA5 dir",Irish Sea,-15.1,-23.0,-7.1,100,169
+"CERRA speed, ERA5 dir",North Sea,-15.3,-21.4,-8.9,100,169

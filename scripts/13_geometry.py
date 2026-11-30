@@ -18,8 +18,8 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from wakeloss import config as C, geometry as G, valuation as V  # noqa: E402
-from wakeloss.estimators import block_boot, boot, weekly, windows  # noqa: E402
+from wakeloss import config as C, geometry as G  # noqa: E402
+from wakeloss.estimators import boot, weekly, windows  # noqa: E402
 from wakeloss.expected import prepare  # noqa: E402
 from wakeloss.units import SUB_ARRAY, UNITS, unit_expected, unit_panel  # noqa: E402
 
@@ -136,62 +136,12 @@ def calibration(p: pd.DataFrame) -> pd.DataFrame:
     return res
 
 
-def continuous(p: pd.DataFrame, wind: str = "ERA5", hours_per_row: int = 1, tag: str = "") -> pd.DataFrame:
-    """The exposure index as a continuous treatment. For each clean 5-11 m/s hour, E = farm exposure at the
-    hour's wind direction (optionally rotated by the -10 degree offset from the calibration). Slope of
-    actual/expected on E (weighted by expected output), post minus pre, at Hornsea 1, minus the same at the
-    pooled controls evaluated with Hornsea 1's exposure curve. Energy = -slope x expected energy x E summed over
-    2023-2025 non-instructed 5-11 m/s hours. hours_per_row = 3 for the 3-hourly CERRA sample."""
-    ex = G.exposure()
-    E_of = G.interpolator(ex)
-    p = p[p.time < C.VALUATION_YEARS[1]]
-    hh = {f: prepare(p, f, H["pre"], H["upwind"]) for f in FARMS}
-    hc = V.hourly_loss(p, H, (-1.0, -1.0, -1.0), sectors=list(range(0, 360, 30)))
-    hc = hc[(hc.time >= C.VALUATION_YEARS[0]) & (hc.time < C.VALUATION_YEARS[1])]
-
-    def suff(h, rot):
-        E = E_of(h.wd100.values + rot)
-        d = pd.DataFrame({"week": h.week.dt.start_time.values, "S0": h.exp.values, "S1": h.exp.values * E,
-                          "S2": h.exp.values * E * E, "T0": h.cf.values, "T1": h.cf.values * E})
-        return d.groupby("week").sum()
-
-    def slope(t):
-        s = t.sum()
-        return (s.S0 * s.T1 - s.S1 * s.T0) / (s.S0 * s.S2 - s.S1 ** 2)
-
-    rows, resid = [], []
-    for rot in (0, -10):
-        tabs = {f: suff(hh[f], rot) for f in FARMS}
-        idx = tabs[H["farm"]].index
-        tabs = {f: t.reindex(idx, fill_value=0) for f, t in tabs.items()}
-        ct = sum(tabs[f] for f in C.CONTROLS)
-        A, B = windows(idx, *H["pre"]), windows(idx, H["post"][0], C.VALUATION_YEARS[1])
-        expE = hours_per_row * (hc.loss_pt.values * E_of(hc.wd100.values + rot)).sum() / 3 / 1e3
-        for ctrl in (True, False):
-            def stat(a, b, ctrl=ctrl):
-                d1 = slope(tabs[H["farm"]].loc[b]) - slope(tabs[H["farm"]].loc[a])
-                return d1 - (slope(ct.loc[b]) - slope(ct.loc[a])) if ctrl else d1
-            pt, lo, hi = block_boot(stat, A, B, n=500, rng=rng)
-            rows.append({"wind": wind, "rotation_deg": rot, "controls": "five" if ctrl else "none",
-                         "slope_pp_per_unit_exposure": round(100 * pt, 2), "ci95_lo": round(100 * lo, 2),
-                         "ci95_hi": round(100 * hi, 2), "loss_GWh_per_yr": round(-pt * expE, 1),
-                         "loss_GWh_lo": round(-hi * expE, 1), "loss_GWh_hi": round(-lo * expE, 1)})
-        beta = slope(tabs[H["farm"]].loc[B]) - slope(tabs[H["farm"]].loc[A]) - (slope(ct.loc[B]) - slope(ct.loc[A]))
-        h1 = hh[H["farm"]]
-        Ebar = np.average(E_of(h1.wd100.values + rot), weights=h1.exp.values)
-        for sec in range(0, 360, 30):
-            def change(h):
-                x = h[(h.wd100 + rot + 15) // 30 % 12 * 30 == sec]
-                a = x[(x.time >= H["pre"][0]) & (x.time < H["pre"][1])]
-                b = x[(x.time >= H["post"][0]) & (x.time < C.VALUATION_YEARS[1])]
-                return b.cf.sum() / b.exp.sum() - a.cf.sum() / a.exp.sum()
-            obs = change(h1) - np.mean([change(hh[f]) for f in C.CONTROLS])
-            Es = E_of(np.arange(sec - 15, sec + 15)).mean()
-            resid.append({"wind": wind, "rotation_deg": rot, "sector": sec, "exposure": round(Es, 2),
-                          "observed_change_pp": round(100 * obs, 1), "fitted_pp": round(100 * beta * (Es - Ebar), 1)})
-    out, rs = pd.DataFrame(rows), pd.DataFrame(resid)
-    out.to_csv(C.RESULTS / f"exposure_continuous{tag}.csv", index=False)
-    rs.to_csv(C.RESULTS / f"exposure_residuals{tag}.csv", index=False)
+def continuous(p: pd.DataFrame) -> pd.DataFrame:
+    out, rs = G.exposure_slope(p, rng=rng)
+    out.insert(0, "wind", "ERA5")
+    rs.insert(0, "wind", "ERA5")
+    out.to_csv(C.RESULTS / "exposure_continuous.csv", index=False)
+    rs.to_csv(C.RESULTS / "exposure_residuals.csv", index=False)
     print(out.to_string(index=False))
     print(rs[rs.rotation_deg == 0].set_index("sector")[["exposure", "observed_change_pp", "fitted_pp"]].to_string())
     return out
