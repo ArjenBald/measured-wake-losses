@@ -1,0 +1,6 @@
+# Copy to config/local.toml (git-ignored) and edit.
+# Where raw and intermediate data live. Default: <repo>/data
+data_dir = "data"
+# Copernicus Climate Data Store key (https://cds.climate.copernicus.eu/how-to-api).
+# Alternatively set the environment variable CDSAPI_KEY.
+cdsapi_key = ""

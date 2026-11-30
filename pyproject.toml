@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wakeloss"
+version = "1.0.0"
+description = "Measured wake losses of operating offshore wind farms after a neighbour is built, from public GB data"
+authors = [{ name = "Aleksei Subachev" }]
+license = { text = "MIT" }
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]

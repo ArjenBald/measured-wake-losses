@@ -1,0 +1,17 @@
+name: measured-wake-losses
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pandas
+  - pyarrow
+  - numpy
+  - scipy
+  - matplotlib
+  - requests
+  - pip
+  - pip:
+      - cdsapi
+      - eccodes
+      - py_wake
+      - -e .

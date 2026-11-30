@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Measured wake losses after a new neighbour: Hornsea 1 and Moray East from public data"
+authors:
+  - family-names: Subachev
+    given-names: Aleksei
+date-released: 2026-12-01
+license: MIT
+repository-code: "https://github.com/ArjenBald/measured-wake-losses"

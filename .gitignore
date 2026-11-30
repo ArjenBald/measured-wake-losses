@@ -1,0 +1,18 @@
+# data are downloaded by the scripts and never committed
+data/
+# local settings and secrets
+config/local.toml
+.env
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
