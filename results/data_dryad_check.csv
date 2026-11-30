@@ -1,0 +1,10 @@
+farm,dryad_rows,matched,only_dryad,energy_ours_GWh,energy_dryad_GWh,corr,share_diff_gt_1MWh
+HornseaOne,84190,84190,0,23217.4,23217.4,1.0,0.0
+HornseaTwo,31630,31630,0,9082.6,9082.6,1.0,0.0009
+MorayEast,49150,49150,0,5914.8,5914.8,1.0,0.0
+Walney1,70080,70080,0,2370.9,2370.9,1.0,0.0
+Walney2,70080,70080,0,2826.1,2826.1,1.0,0.0
+WalneyExtension,70080,70080,0,10238.7,10238.7,1.0,0.0
+WestOfDuddonSands,70080,70080,0,5968.0,5968.0,1.0,0.0
+WestermostRough,70080,70080,0,3383.2,3383.2,1.0,0.0
+HumberGateway,70080,70080,0,3266.0,3266.0,1.0,0.0
